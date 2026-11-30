@@ -10,7 +10,11 @@
 .hero-name--split .split-word {
   display: block;
   overflow: clip;
-  overflow-clip-margin: 0.04em;
+  /* Antonio's asymmetric metrics put the 0.9em line-box bottom above the baseline,
+     clipping curved overshoots like the U in NARULA. Pad the clip box below the
+     baseline without changing line spacing (works in Safari too, unlike overflow-clip-margin). */
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 
 .split-char {
@@ -21,7 +25,7 @@
 
 @keyframes char-rise {
   from {
-    transform: translateY(108%) rotate(7deg);
+    transform: translateY(115%) rotate(7deg);
   }
   to {
     transform: none;
