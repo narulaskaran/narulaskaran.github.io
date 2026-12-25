@@ -44,7 +44,7 @@ export function readBrutal(el: HTMLElement): BrutalHoverState | null {
   if (!washTitle) return null;
   return {
     title: washTitle,
-    color: el.dataset.brutalColor || "#8bd5ff",
+    color: el.dataset.brutalColor || "#0f7fc9",
     ink: brutalInk(el.dataset.brutalInvert === "true"),
   };
 }
