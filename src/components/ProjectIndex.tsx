@@ -9,6 +9,8 @@ export type IndexProject = {
   imageUrl: string;
   color: string;
   motion: string;
+  /** Dark letters on the hover wash, for colors too light for white. */
+  darkInk?: boolean;
 };
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz*/<>#";
@@ -96,7 +98,7 @@ export function ProjectIndex({ projects }: { projects: IndexProject[] }) {
               {...brutalHoverProps({
                 title: project.washTitle,
                 color: project.color,
-                invert: project.motion === "ripple",
+                invert: project.darkInk,
               })}
             >
               <span

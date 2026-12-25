@@ -62,12 +62,8 @@
 }
 
 .index-kicker em {
-  color: #8d2525;
+  color: var(--name-accent);
   font-style: normal;
-}
-
-.dark .index-kicker em {
-  color: #8bd5ff;
 }
 
 .index-live {
@@ -181,6 +177,9 @@
 
 .index-name {
   overflow: hidden;
+  /* Room for descenders inside the clip box, without growing the row. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: clamp(1.6rem, 2.3vw, 2.4rem);
   line-height: 1;
@@ -226,8 +225,14 @@
   background: color-mix(in srgb, var(--page-ink) 30%, transparent);
 }
 
-/* Keep the giant hover word clear of the panel. */
 @media (min-width: 1024px) {
+  /* The panel is absolutely centered, so short windows scroll instead of
+     letting it run into the social links. */
+  .site-shell.has-index {
+    min-height: max(100dvh, 38rem);
+  }
+
+  /* Keep the giant hover word clear of the panel. */
   .has-index ~ .brutal-title {
     padding-right: calc(min(36rem, 42vw) + clamp(2rem, 7vw, 8rem) + 2rem);
     --brutal-cap: 24vmin;

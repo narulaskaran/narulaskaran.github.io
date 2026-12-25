@@ -80,6 +80,10 @@ const KofiIcon = () => (
   </svg>
 );
 
+/** Bug and nail modes are only reachable with `?experimental=true`. */
+const experimental =
+  new URLSearchParams(window.location.search).get("experimental") === "true";
+
 const profileData = {
   firstName: "Karan",
   lastName: "Narula",
@@ -113,6 +117,7 @@ const projects = [
     imageUrl: "/assets/project-img/aqi.svg",
     color: "#24ff70",
     motion: "ripple",
+    darkInk: true,
   },
   {
     name: "Seam Carving",
@@ -129,7 +134,7 @@ const projects = [
     mark: "twitter" as const,
     url: "https://github.com/narulaskaran/news-digest",
     imageUrl: "/assets/project-img/twitter-outline.svg",
-    color: "#8bd5ff",
+    color: "#0f7fc9",
     motion: "pulse",
   },
 ];
@@ -150,7 +155,7 @@ const socials = [
   {
     href: "https://ko-fi.com/Y8Y21CC8IA",
     label: "Ko-fi",
-    color: "#8bd5ff",
+    color: "#0f7fc9",
     icon: <KofiIcon />,
   },
 ];
@@ -200,13 +205,12 @@ const App: React.FC = () => {
       : false
   );
   const [bugMode, setBugMode] = React.useState(
-    () => localStorage.getItem("bugMode") === "on"
+    () => experimental && localStorage.getItem("bugMode") === "on"
   );
   const [nailMode, setNailMode] = React.useState(
-    () => localStorage.getItem("nailMode") === "on"
+    () => experimental && localStorage.getItem("nailMode") === "on"
   );
   const [themeTransitionKey, setThemeTransitionKey] = React.useState(0);
-  const [themeTransitionColor, setThemeTransitionColor] = React.useState("#8bd5ff");
 
   React.useEffect(() => {
     const handler = (event: MediaQueryListEvent) => {
@@ -225,7 +229,6 @@ const App: React.FC = () => {
     setIsDark(newDark);
     document.documentElement.classList.toggle("dark", newDark);
     localStorage.setItem("theme", newDark ? "dark" : "light");
-    setThemeTransitionColor(newDark ? "#8bd5ff" : "#8d2525");
     setThemeTransitionKey((key) => key + 1);
   };
 
@@ -243,53 +246,55 @@ const App: React.FC = () => {
 
   return (
     <>
-      <div
-        className={cn(
-          "fixed top-4 z-[105] flex items-center gap-1",
-          bugMode || nailMode ? "right-4" : "right-16",
-          nailMode && "text-neutral-800",
-          bugMode && "text-white",
-          !nailMode && !bugMode && "text-foreground"
-        )}
-      >
-        <button
-          type="button"
+      {experimental ? (
+        <div
           className={cn(
-            "bug-toggle inline-flex h-10 w-10 items-center justify-center rounded-md text-current focus-visible:outline-2 focus-visible:outline-offset-2",
-            !bugMode && !nailMode && "hover:bg-muted",
-            nailMode && "hover:bg-black/10 hover:text-neutral-900",
-            bugMode &&
-              "bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 hover:text-amber-200"
+            "absolute top-4 z-[105] flex items-center gap-1",
+            bugMode || nailMode ? "right-4" : "right-16",
+            nailMode && "text-neutral-800",
+            bugMode && "text-white",
+            !nailMode && !bugMode && "text-foreground"
           )}
-          aria-pressed={bugMode}
-          aria-label={bugMode ? "Turn off bug mode" : "Turn on bug mode"}
-          onClick={toggleBugMode}
         >
-          <Bug className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          className={cn(
-            "inline-flex h-10 w-10 items-center justify-center rounded-md text-current focus-visible:outline-2 focus-visible:outline-offset-2",
-            !bugMode && !nailMode && "hover:bg-muted",
-            nailMode &&
-              "bg-orange-500/20 text-orange-800 hover:bg-orange-500/25 hover:text-orange-900",
-            bugMode && "hover:bg-white/10 hover:text-white"
-          )}
-          aria-pressed={nailMode}
-          aria-label={nailMode ? "Turn off nail mode" : "Turn on nail mode"}
-          onClick={toggleNailMode}
-        >
-          <NailIcon />
-        </button>
-      </div>
+          <button
+            type="button"
+            className={cn(
+              "mode-toggle inline-flex h-10 w-10 items-center justify-center rounded-md text-current focus-visible:outline-2 focus-visible:outline-offset-2",
+              !bugMode && !nailMode && "hover:bg-muted",
+              nailMode && "hover:bg-black/10 hover:text-neutral-900",
+              bugMode &&
+                "bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 hover:text-amber-200"
+            )}
+            aria-pressed={bugMode}
+            aria-label={bugMode ? "Turn off bug mode" : "Turn on bug mode"}
+            onClick={toggleBugMode}
+          >
+            <Bug className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            className={cn(
+              "mode-toggle inline-flex h-10 w-10 items-center justify-center rounded-md text-current focus-visible:outline-2 focus-visible:outline-offset-2",
+              !bugMode && !nailMode && "hover:bg-muted",
+              nailMode &&
+                "bg-orange-500/20 text-orange-800 hover:bg-orange-500/25 hover:text-orange-900",
+              bugMode && "hover:bg-white/10 hover:text-white"
+            )}
+            aria-pressed={nailMode}
+            aria-label={nailMode ? "Turn off nail mode" : "Turn on nail mode"}
+            onClick={toggleNailMode}
+          >
+            <NailIcon />
+          </button>
+        </div>
+      ) : null}
       {nailMode ? (
         <HammerMode socials={socials} projects={projects} />
       ) : bugMode ? (
         <BugMode role={profileData.role} socials={socials} projects={projects} />
       ) : (
         <BrutalHover>
-          <div className="fixed top-4 right-4 z-[104]">
+          <div className="absolute top-4 right-4 z-[104]">
             <button
               type="button"
               className="brutal-icon theme-toggle"
@@ -306,7 +311,6 @@ const App: React.FC = () => {
                 <span
                   key={themeTransitionKey}
                   className="theme-toggle-halo"
-                  style={{ "--theme-transition-color": themeTransitionColor } as React.CSSProperties}
                   aria-hidden="true"
                 />
               ) : null}

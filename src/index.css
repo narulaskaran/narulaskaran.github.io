@@ -69,10 +69,11 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+    --name-accent: #8d2525;
   }
   .dark {
-    --background: 216 28% 7%;
-    --foreground: 210 28% 93%;
+    --background: 220 14.3% 4.1%;
+    --foreground: 220 10.3% 94.3%;
     --card: 240 10% 3.9%;
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
@@ -95,6 +96,7 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+    --name-accent: #c23636;
   }
   * {
     @apply border-border;
@@ -251,7 +253,7 @@
 }
 
 .is-hovering .brutal-icon,
-.is-hovering .bug-toggle {
+.is-hovering .mode-toggle {
   color: var(--page-ink);
 }
 
@@ -325,7 +327,7 @@
   background: radial-gradient(
     circle,
     transparent 31%,
-    color-mix(in srgb, var(--theme-transition-color) 18%, transparent) 58%,
+    color-mix(in srgb, var(--name-accent) 18%, transparent) 58%,
     transparent 73%
   );
   opacity: 0;
@@ -904,11 +906,7 @@
 .hero-last-name {
   position: relative;
   z-index: 2;
-  color: #8d2525;
-}
-
-.dark .hero-last-name {
-  color: #8bd5ff;
+  color: var(--name-accent);
 }
 
 .hero-variant-split .hero-intro {
