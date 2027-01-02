@@ -11,11 +11,10 @@ const NAILS: Array<{
   left: string;
   color: string;
 }> = [
-  { mark: "party", left: "26.17%", color: "#714b9e" },
-  { mark: "receipt", left: "37.89%", color: "#3b63b8" },
-  { mark: "aqi", left: "49.69%", color: "#3d845c" },
-  { mark: "seam", left: "61.56%", color: "#ce8c38" },
-  { mark: "twitter", left: "73.44%", color: "#c7343a" },
+  { mark: "nano", left: "32.23%", color: "#d51e39" },
+  { mark: "party", left: "43.95%", color: "#714b9e" },
+  { mark: "receipt", left: "55.66%", color: "#3b63b8" },
+  { mark: "twitter", left: "67.38%", color: "#c7343a" },
 ];
 
 /** Broad bottom of the hammer face, as a fraction of the hammer graphic. */

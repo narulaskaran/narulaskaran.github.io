@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="-71 -67 142 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Nano</title>
+  <!-- Eyes are cut out so they survive when the icon is used as an alpha mask -->
+  <mask id="eyes" maskUnits="userSpaceOnUse" x="-71" y="-67" width="142" height="142">
+    <rect x="-71" y="-67" width="142" height="142" fill="#fff" />
+    <ellipse cx="-1" cy="-30" rx="3" ry="4.6" fill="#000" />
+    <ellipse cx="12" cy="-30.5" rx="3" ry="4.6" fill="#000" />
+  </mask>
+  <path mask="url(#eyes)" d="M-46,-16C-41,-26 -34,-34 -29,-31C-26,-29 -27,-20 -27,-10L-27,40C-27,4 -14,-32 6,-32C26,-32 27,-10 27,10C27,30 32,40 44,40" stroke="#d51e39" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
