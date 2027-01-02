@@ -5,7 +5,7 @@ export type BugProject = {
   name: string;
   url: string;
   imageUrl: string;
-  mark: "party" | "receipt" | "aqi" | "seam" | "twitter";
+  mark: "nano" | "party" | "receipt" | "twitter";
 };
 
 export type BugSocialLink = {
@@ -25,6 +25,14 @@ type ColumnSpec = {
 const columns: ColumnSpec[] = [
   { id: "edge-left", height: "46%", from: "#FFE08A", to: "#E8A317", ink: "#854D0E" },
   {
+    id: "nano",
+    height: "62%",
+    from: "#FFDA66",
+    to: "#F2A51A",
+    ink: "#9A3412",
+    mark: "nano",
+  },
+  {
     id: "party",
     height: "74%",
     from: "#FFB347",
@@ -41,22 +49,6 @@ const columns: ColumnSpec[] = [
     mark: "receipt",
   },
   {
-    id: "aqi",
-    height: "92%",
-    from: "#FF6A2C",
-    to: "#DC2626",
-    ink: "#7F1D1D",
-    mark: "aqi",
-  },
-  {
-    id: "seam",
-    height: "56%",
-    from: "#FFC83D",
-    to: "#F59E0B",
-    ink: "#92400E",
-    mark: "seam",
-  },
-  {
     id: "twitter",
     height: "84%",
     from: "#FF9A1F",
@@ -67,7 +59,7 @@ const columns: ColumnSpec[] = [
   { id: "edge-right", height: "30%", from: "#FFE9B0", to: "#F8D48A", ink: "#854D0E" },
 ];
 
-const bugRoute = [1, 5, 2, 4, 3];
+const bugRoute = [1, 4, 2, 3];
 
 const columnClassName =
   "bug-column group relative block min-w-0 flex-1 origin-bottom overflow-hidden rounded-t-[999px] transition duration-300 ease-out hover:-translate-y-2 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
